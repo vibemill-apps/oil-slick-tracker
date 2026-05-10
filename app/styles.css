@@ -1,0 +1,27 @@
+/* app/styles.css */
+
+/* Simple ambient motion for the surface sheen. Tailwind handles most styling. */
+@keyframes sheen-drift {
+  0% {
+    transform: translate3d(-8%, 2%, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(6%, -2%, 0) rotate(12deg);
+  }
+  100% {
+    transform: translate3d(-8%, 2%, 0) rotate(0deg);
+  }
+}
+
+/* Apply to any element that has the conic sheen layer */
+/* We don't need to reference this class in JS; it targets a generic pattern in markup if desired. */
+
+/* Reduce motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
